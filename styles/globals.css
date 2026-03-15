@@ -1,0 +1,108 @@
+/* Leaflet CSS — imported before Tailwind directives to ensure correct cascade */
+@import "leaflet/dist/leaflet.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-navy: #1b2f5e;
+  --color-navy-dark: #132246;
+  --color-navy-light: #2a4580;
+  --color-gold: #d4961a;
+  --color-gold-light: #f5c842;
+  --color-white: #ffffff;
+  --color-off-white: #f4f1ec;
+  --color-charcoal: #2b2b2b;
+  --color-mid-gray: #6b7280;
+  --color-light-gray: #e5e7eb;
+  --color-emergency-red: #b91c1c;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    color: var(--color-charcoal);
+    background-color: var(--color-white);
+    font-family: var(--font-dm-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-playfair), Georgia, serif;
+    color: var(--color-navy);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .section-label {
+    font-family: var(--font-dm-sans), system-ui, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .section-padding {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  @media (max-width: 768px) {
+    .section-padding {
+      padding-top: 3rem;
+      padding-bottom: 3rem;
+    }
+  }
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Leaflet map overrides */
+.leaflet-container {
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 4px;
+  background: var(--color-navy);
+  color: white;
+}
+
+.leaflet-popup-tip {
+  background: var(--color-navy);
+}
+
+.leaflet-popup-content {
+  color: white;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+/* Custom marker */
+.brookman-marker {
+  background: var(--color-navy);
+  border: 3px solid var(--color-gold);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+}
